@@ -20,17 +20,32 @@ Run the script as `python3` or `python`, whichever exists: `"${CLAUDE_SKILL_DIR}
 If any script command fails, do not run `done`. Reply with one sentence saying what failed and stop, so the week is picked up next time.
 
 1. Run `scout.py learn`. It prints a redacted digest of new sessions, what is installed, and the profile so far. If it prints `NO NEW ACTIVITY`, reply "No new work this week, so no new recommendations." and stop.
-2. Work out up to 3 needs from this week's work. Prefer tasks that repeat, take many corrections or fail often. Use the profile to tell habits from one-offs. Skip anything an installed skill or plain Claude already does well.
+2. Work out up to 3 needs from this week's work.
+   - Name the job the person is doing, not the tool or file they used. Messages are often casual or indirect, and the real request may come at the end.
+   - Rank by days seen first, then by corrections, repeats and errors. Many messages in one evening are one task, not a habit. A few messages across several days are a habit.
+   - Work seen on one day only is a one-off, unless the profile shows it before or the person says they will keep doing it.
+   - Skip anything an installed skill or plain Claude already does well, and anything the person says is solved.
+   - Setting up or testing Skill Scout itself is not a need.
+   - Fewer than 3 needs is fine. If you cannot point to evidence, leave it out.
 3. Write `plan.json` in the data folder that step 1 printed:
    ```json
-   {"needs": [{"id": "invoices", "queries": ["invoice extraction", "accounts payable"], "must": ["invoice", "accounts payable"]}]}
+   {"needs": [{"id": "invoices", "queries": ["invoice extraction", "invoice ocr", "accounts payable"], "must": ["invoice", "accounts payable"]}]}
    ```
-   `queries`: 2 or 3 per need, 1 to 4 generic words each. They may be sent to public search services, so never include names of people, clients, companies, projects or products under development. `must`: the words or synonyms a relevant result has to mention. Make them specific: `invoice`, not `document`. Queries with uncommon words are only searched on this computer, so give each need at least one plain query.
-4. Run `scout.py find PLAN_PATH`. It searches, ranks, removes installed or recently shown items, and reads each finalist's files without running them.
-5. Choose at most 5 results in total. Keep one only if it does something the current setup does not, and this week's work shows a use for it. Prefer lower token cost and less access when two are close. Popularity is a hint, not a reason. Choosing none is a good result.
-6. Rewrite `profile.md` beside the plan in under 40 lines: recurring needs with days seen and last seen, how the user likes to work, what they do not want, open struggles. Keep anything the user wrote. Leave out names, secrets and message quotes.
-7. Run `scout.py done --shown OWNER/REPO ...` with the ones you chose, or with no `--shown` if none.
-8. Reply in exactly this form and add nothing else:
+   `queries`: 3 or 4 per need, 1 to 4 generic words each. They may be sent to public search services, so never include names of people, clients, companies, projects or products under development. Queries with uncommon words are only searched on this computer, so give each need at least one plain query. `must`: words or synonyms a relevant result would mention. Include every common synonym, and avoid broad words such as `document` or `data`.
+4. Run `scout.py find PLAN_PATH`. It prints a shortlist matched by words only, so expect most of it to be wrong.
+5. Screen the shortlist by meaning. For each line ask: "Would this person, doing this job, use this as it is?" Drop it if any of these is true:
+   - It shares a word but serves a different field, such as blockchain SQL for a warehouse analyst.
+   - It does a neighbouring job, such as creating invoices for someone who reads them.
+   - It only works with a product, account, platform, country or language the person has not shown they use.
+   - It covers the job only as a small part of something broader. A pack of related skills is fine if one of them does the job.
+   - The description is too vague to tell.
+
+   When unsure, drop it. A missed pick costs nothing, but a wrong one costs trust. Dropping everything is a normal result.
+6. Run `scout.py check OWNER/REPO ...` with the survivors, at most 8. It reads their files without running them and reports cost, access and cautions. A caution means "read this before installing": keep the pick only if the job explains it, and mention it in the reply. Repeat the question from step 5 with what it shows, and drop any that say `dropped`.
+7. Choose at most 5 in total, and at most 2 per need. Prefer lower token cost and less access when two are close. Popularity is a hint, not a reason.
+8. Rewrite `profile.md` in the data folder in under 40 lines: recurring needs with days seen and last seen, how the person likes to work, what they do not want, open struggles. Keep anything the user wrote. Leave out names, secrets and message quotes.
+9. Run `scout.py done --shown OWNER/REPO ...` with the ones you chose, or with no `--shown` if none.
+10. Reply in exactly this form and add nothing else:
 
    **Skills for you this week**
    1. [name](link): what it would do for you, in one short sentence.

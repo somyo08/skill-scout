@@ -40,8 +40,9 @@ Weekly runs need the desktop app open and the computer awake. After setting one 
 1. **Learn.** Reads new local Claude Code sessions and prints a short redacted digest. Automated sessions are ignored.
 2. **Search.** Looks in Claude's local plugin directory, GitHub and skills.sh, using a few generic words per need.
 3. **Rank.** Drops results that miss the subject, are already installed by name, were shown in the last 8 weeks, or were rejected.
-4. **Check.** Reads each finalist's files in memory for token cost, hooks, connectors and risky code. Nothing is run.
-5. **Recommend.** Up to 5 picks. None is a normal answer.
+4. **Screen.** Claude reads the shortlist and removes anything that shares a word but not the purpose.
+5. **Check.** Reads the files of what is left, in memory, for token cost, hooks, connectors and risky code. Nothing is run.
+6. **Recommend.** Up to 5 picks. None is a normal answer.
 
 The skill adds nothing to your normal sessions, because it only loads when it runs.
 
