@@ -145,6 +145,12 @@ class Search(Base):
         self.assertEqual([h["repo"] for h in index.search("meal planning", ["meal"])], ["b/b"])
         self.assertEqual(index.search("knitting pattern", ["knitting"]), [])
 
+    def test_required_words_that_are_usually_ignored_still_count(self):
+        self.assertTrue(scout.has_concept("Create and test skills", ["skill"]))
+        self.assertTrue(scout.has_concept("A skill creator for teams", ["skill creator"]))
+        self.assertFalse(scout.has_concept("Creator studio with many skills", ["skill creator"]))
+        self.assertFalse(scout.has_concept("Unit testing", ["skill"]))
+
     def test_word_forms_and_aliases_match(self):
         index = scout.Index([listing("Cluster helper", "Kubernetes debugging", "a/a")])
         self.assertTrue(index.search("k8s", ["k8s"]))

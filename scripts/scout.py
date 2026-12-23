@@ -319,13 +319,17 @@ def stem(w):
     return w[:-1] if len(w) > 4 and w.endswith("e") else w
 
 
-def words(s):
-    return [t for w in re.findall(r"[a-z0-9]+", str(s).lower()) if w not in STOP for t in stem(w).split()]
+def words(s, skip=STOP):
+    return [t for w in re.findall(r"[a-z0-9]+", str(s).lower()) if w not in skip for t in stem(w).split()]
 
 
 def has_concept(text, must):
-    joined = " " + " ".join(words(text)) + " "
-    return any((" " + " ".join(words(m))) in joined for m in must if words(m))
+    for phrase in must:
+        skip = () if STOP & set(re.findall(r"[a-z0-9]+", phrase.lower())) else STOP
+        needed = words(phrase, skip)
+        if needed and f" {' '.join(needed)} " in f" {' '.join(words(text, skip))} ":
+            return True
+    return False
 
 
 class Index:
