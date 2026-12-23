@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+config.json
+profile.md
+plan.json
+state.json
+history.json
+cache.json
+pending.json
+installed.json
