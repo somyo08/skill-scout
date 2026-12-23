@@ -11,7 +11,7 @@ Why these: you copied invoice totals by hand on three days this week...
 
 ## Install
 
-Needs Python 3.9 or newer (tested on 3.12, Windows). There is nothing else to install.
+Needs Python 3.9 or newer. There is nothing else to install.
 
 macOS and Linux:
 
