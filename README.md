@@ -37,7 +37,7 @@ Weekly runs need the desktop app open and the computer awake. After setting one 
 
 ## How it works
 
-1. **Learn.** Reads new local Claude Code sessions and prints a short redacted digest. Automated sessions are ignored.
+1. **Learn.** Reads the past week of local Claude Code sessions and prints a short redacted digest. It also counts active days over 8 weeks, so habits are not confused with one busy evening. Automated sessions are not treated as your requests.
 2. **Search.** Looks in Claude's local plugin directory, GitHub and skills.sh, using a few generic words per need.
 3. **Rank.** Drops results that miss the subject, are already installed by name, were shown in the last 8 weeks, or were rejected.
 4. **Screen.** Claude reads the shortlist and removes anything that shares a word but not the purpose.
@@ -73,6 +73,8 @@ Administrators can put the same file at `/etc/skill-scout/config.json` or `C:\Pr
 - Checks are pattern-based. They are not a security review, so read a skill before you install it.
 - Picks are matched to your work, not tried out on it.
 - It sees only Claude Code sessions saved on this computer.
+- It would rather stay silent than guess, so it sometimes misses a good match.
+- A client name made of ordinary words, such as Apple or Shell, looks like any other word. Add such names to `blocked_terms`.
 
 ## Tests
 
